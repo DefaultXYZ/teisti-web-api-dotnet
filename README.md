@@ -13,6 +13,11 @@ Presents list of categorized food products to order.
 - Owner account to add/modify/delete products
 - Admin account to add/delete users
 
+## Environment
+
+- Dotnet 10.0.401
+- PostgreSQL 18.7
+
 ## Development/Learning steps
 
 1. C# Basics.
@@ -33,3 +38,4 @@ Presents list of categorized food products to order.
     - Dotnet user-secrets.
 9. Docker Compose.
 10. Replace In-Memory Database with PostgreSQL on Testcontainers for API tests.
+11. Replace Docker and Testcontainers with local dev environment for simplicity.
