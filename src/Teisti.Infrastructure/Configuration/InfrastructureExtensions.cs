@@ -26,6 +26,7 @@ public static class InfrastructureExtensions
             builder.UseNpgsql(connectionStringBuilder.ConnectionString)
                 .UseSnakeCaseNamingConvention());
         services.AddScoped<IIdProvider, IdProvider>();
+        services.AddScoped<ICategoriesDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
         services.AddScoped<IProductsDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
         return services;
     }

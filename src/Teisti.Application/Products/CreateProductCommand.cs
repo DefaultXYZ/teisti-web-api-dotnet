@@ -5,7 +5,7 @@ using Teisti.Domain.Providers;
 
 namespace Teisti.Application.Products;
 
-public record CreateProductCommand(string Name, decimal Price);
+public record CreateProductCommand(string Name, decimal Price, Guid CategoryId);
 
 public class CreateProductCommandHandler(
     IProductsDbContext productsDbContext,
@@ -15,7 +15,7 @@ public class CreateProductCommandHandler(
         CreateProductCommand command,
         CancellationToken cancellationToken = default)
     {
-        var product = new Product(idProvider.NewId(), command.Name, command.Price);
+        var product = new Product(idProvider.NewId(), command.Name, command.Price, command.CategoryId);
         await productsDbContext.Products.AddAsync(product, cancellationToken);
         await productsDbContext.ApplyChangesAsync(cancellationToken);
         return product;

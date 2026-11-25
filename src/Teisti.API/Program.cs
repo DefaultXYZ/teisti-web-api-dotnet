@@ -1,5 +1,6 @@
 using Teisti.API.Configuration;
 using Teisti.API.Endpoints;
+using Teisti.API.Vertical.Categories;
 using Teisti.Application.Configuration;
 using Teisti.Infrastructure.Configuration;
 
@@ -25,5 +26,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.MapProductsEndpoint();
+ProductsEndpoint.MapInto(app);
+CategoriesEndpoint.MapInto(app);
 app.Run();

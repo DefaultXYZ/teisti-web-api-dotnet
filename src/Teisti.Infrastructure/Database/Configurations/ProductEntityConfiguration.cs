@@ -14,5 +14,11 @@ public class ProductEntityConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(product => product.Price)
             .IsRequired()
             .HasPrecision(18, 2);
+        builder.Property(product => product.CategoryId)
+            .IsRequired();
+        builder.HasOne(p => p.Category)
+            .WithMany()
+            .HasForeignKey(p => p.CategoryId)
+            .IsRequired();
     }
 }

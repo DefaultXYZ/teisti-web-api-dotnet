@@ -20,4 +20,10 @@
         <ProjectReference Include="..\..\src\Teisti.API\Teisti.API.csproj" />
     </ItemGroup>
 
+    <Target Name="DisableHotReloadBrowserTools" BeforeTargets="ResolveWebAssemblyProjectReferences">
+        <PropertyGroup>
+            <HotReloadBrowserToolsAssetPrefix />
+        </PropertyGroup>
+    </Target>
+
 </Project>

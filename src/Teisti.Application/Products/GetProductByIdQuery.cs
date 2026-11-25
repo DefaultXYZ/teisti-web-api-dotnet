@@ -14,7 +14,9 @@ public class GetProductByIdQueryHandler(
         GetProductByIdQuery query,
         CancellationToken cancellationToken = default)
     {
-        return await productsDbContext.Products.AsNoTracking()
+        return await productsDbContext.Products
+            .Include(product => product.Category)
+            .AsNoTracking()
             .FirstOrDefaultAsync(
                 product => product.Id == query.Id,
                 cancellationToken);

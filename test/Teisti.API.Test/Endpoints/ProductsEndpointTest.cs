@@ -13,6 +13,8 @@ public sealed class ProductsEndpointTest : IAsyncLifetime
 
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
+    private readonly Guid _categoryId = Guid.Parse("01234567-0123-0123-0123-012345678901");
+
     public async ValueTask InitializeAsync()
     {
         await _factory.InitializeAsync();
@@ -33,14 +35,19 @@ public sealed class ProductsEndpointTest : IAsyncLifetime
     public async Task GetAllProducts_OnSuccess_ShouldReturnList()
     {
         // Arrange
+        var categories = new List<Category>
+        {
+            new(_categoryId, "Burger")
+        };
         var products = new List<Product>
         {
-            new(Guid.NewGuid(), "Test1", 1.2m),
-            new(Guid.NewGuid(), "Test2", 2.3m),
-            new(Guid.NewGuid(), "Test3", 3.4m)
+            new(Guid.NewGuid(), "Test1", 1.2m, _categoryId),
+            new(Guid.NewGuid(), "Test2", 2.3m, _categoryId),
+            new(Guid.NewGuid(), "Test3", 3.4m, _categoryId)
         };
         await _factory.ExecuteDbAction(async context =>
         {
+            await context.Categories.AddRangeAsync(categories);
             await context.Products.AddRangeAsync(products);
         });
 
@@ -59,9 +66,17 @@ public sealed class ProductsEndpointTest : IAsyncLifetime
     public async Task GetAllProducts_AfterPostNew_ShouldReturnList()
     {
         // Arrange
+        var categories = new List<Category>
+        {
+            new(_categoryId, "Burger")
+        };
+        await _factory.ExecuteDbAction(async context =>
+        {
+            await context.Categories.AddRangeAsync(categories);
+        });
         var postMessage = await _client.PostAsJsonAsync(
             "products/",
-            new { name = "Sushi", price = 42.01m },
+            new { name = "Sushi", price = 42.01m, categoryId = _categoryId.ToString() },
             CancellationToken);
         Assert.Equal(HttpStatusCode.Created, postMessage.StatusCode);
 

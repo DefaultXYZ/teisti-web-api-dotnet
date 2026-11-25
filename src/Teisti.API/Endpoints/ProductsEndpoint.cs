@@ -5,9 +5,12 @@ using Teisti.Application.Products;
 
 namespace Teisti.API.Endpoints;
 
+/// <summary>
+/// Example of Clean Architecture, even though it is overkill for simple CRUD operations.
+/// </summary>
 public static class ProductsEndpoint
 {
-    public static void MapProductsEndpoint(this IEndpointRouteBuilder app)
+    public static void MapInto(IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/products")
             .WithTags("Products");
@@ -43,7 +46,7 @@ public static class ProductsEndpoint
         CancellationToken cancellationToken)
     {
         var insertedProduct = await handler.HandleAsync(
-            new CreateProductCommand(request.Name, request.Price),
+            new CreateProductCommand(request.Name, request.Price, request.CategoryId),
             cancellationToken);
         return TypedResults.CreatedAtRoute(
             insertedProduct.ToResponse(),

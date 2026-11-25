@@ -16,6 +16,8 @@ public class CreateProductCommandHandlerTest
     private IIdProvider _idProvider = null!;
     private CreateProductCommandHandler _handler = null!;
 
+    private readonly Guid _categoryId = Guid.Parse("01234567-0123-0123-0123-012345678901");
+
     [TestInitialize]
     public void TestInit()
     {
@@ -30,18 +32,18 @@ public class CreateProductCommandHandlerTest
         // Arrange
         var expectedId = Guid.NewGuid();
         _idProvider.NewId().Returns(expectedId);
-        var expected = new Product(expectedId, "Expected", 42);
+        var expected = new Product(expectedId, "Expected", 42, _categoryId);
         var products = new List<Product>
         {
-            new(Guid.NewGuid(), "Test1", 1.2m),
-            new(Guid.NewGuid(), "Test2", 4.5m)
+            new(Guid.NewGuid(), "Test1", 1.2m, _categoryId),
+            new(Guid.NewGuid(), "Test2", 4.5m, _categoryId)
         };
         var mockedProductDbSet = products.BuildMockDbSet();
         _productsDbContext.Products.Returns(mockedProductDbSet);
 
         // Act
         await _handler.HandleAsync(
-            new CreateProductCommand(expected.Name, expected.Price),
+            new CreateProductCommand(expected.Name, expected.Price, _categoryId),
             TestContext.CancellationToken);
 
         // Assert
@@ -49,7 +51,8 @@ public class CreateProductCommandHandlerTest
             .AddAsync(
                 Arg.Is<Product>(product => product.Id == expectedId &&
                                            product.Name == expected.Name &&
-                                           product.Price == expected.Price),
+                                           product.Price == expected.Price &&
+                                           product.CategoryId == _categoryId),
                 Arg.Any<CancellationToken>());
     }
 
@@ -59,18 +62,18 @@ public class CreateProductCommandHandlerTest
         // Arrange
         var expectedId = Guid.NewGuid();
         _idProvider.NewId().Returns(expectedId);
-        var expected = new Product(expectedId, "Expected", 42);
+        var expected = new Product(expectedId, "Expected", 42, _categoryId);
         var products = new List<Product>
         {
-            new(Guid.NewGuid(), "Test1", 1.2m),
-            new(Guid.NewGuid(), "Test2", 4.5m)
+            new(Guid.NewGuid(), "Test1", 1.2m, _categoryId),
+            new(Guid.NewGuid(), "Test2", 4.5m, _categoryId)
         };
         var mockedProductDbSet = products.BuildMockDbSet();
         _productsDbContext.Products.Returns(mockedProductDbSet);
 
         // Act
         await _handler.HandleAsync(
-            new CreateProductCommand(expected.Name, expected.Price),
+            new CreateProductCommand(expected.Name, expected.Price, _categoryId),
             TestContext.CancellationToken);
 
         // Assert
@@ -83,23 +86,24 @@ public class CreateProductCommandHandlerTest
         // Arrange
         var expectedId = Guid.NewGuid();
         _idProvider.NewId().Returns(expectedId);
-        var expected = new Product(expectedId, "Expected", 42);
+        var expected = new Product(expectedId, "Expected", 42, _categoryId);
         var products = new List<Product>
         {
-            new(Guid.NewGuid(), "Test1", 1.2m),
-            new(Guid.NewGuid(), "Test2", 4.5m)
+            new(Guid.NewGuid(), "Test1", 1.2m, _categoryId),
+            new(Guid.NewGuid(), "Test2", 4.5m, _categoryId)
         };
         var mockedProductDbSet = products.BuildMockDbSet();
         _productsDbContext.Products.Returns(mockedProductDbSet);
 
         // Act
         var result = await _handler.HandleAsync(
-            new CreateProductCommand(expected.Name, expected.Price),
+            new CreateProductCommand(expected.Name, expected.Price, _categoryId),
             TestContext.CancellationToken);
 
         // Assert
         Assert.AreEqual(expected.Id, result.Id);
         Assert.AreEqual(expected.Name, result.Name);
         Assert.AreEqual(expected.Price, result.Price);
+        Assert.AreEqual(expected.CategoryId, _categoryId);
     }
 }

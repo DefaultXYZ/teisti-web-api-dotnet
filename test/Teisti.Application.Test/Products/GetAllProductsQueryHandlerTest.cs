@@ -14,6 +14,8 @@ public class GetAllProductsQueryHandlerTest
     private IProductsDbContext _productsDbContext = null!;
     private GetAllProductsQueryHandler _handler = null!;
 
+    private readonly Guid _categoryId = Guid.Parse("01234567-0123-0123-0123-012345678901");
+
     [TestInitialize]
     public void TestInit()
     {
@@ -27,8 +29,8 @@ public class GetAllProductsQueryHandlerTest
         // Arrange
         var expected = new List<Product>
         {
-            new(Guid.NewGuid(), "Test1", 1.2m),
-            new(Guid.NewGuid(), "Test2", 4.5m)
+            new(Guid.NewGuid(), "Test1", 1.2m, _categoryId),
+            new(Guid.NewGuid(), "Test2", 4.5m, _categoryId)
         };
         var mockedProductDbSet = expected.BuildMockDbSet();
         _productsDbContext.Products.Returns(mockedProductDbSet);

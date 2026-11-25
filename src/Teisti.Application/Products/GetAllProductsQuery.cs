@@ -14,6 +14,9 @@ public class GetAllProductsQueryHandler(IProductsDbContext productsDbContext)
         GetAllProductsQuery query,
         CancellationToken cancellationToken = default)
     {
-        return await productsDbContext.Products.AsNoTracking().ToListAsync(cancellationToken);
+        return await productsDbContext.Products
+            .Include(product => product.Category)
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
     }
 }

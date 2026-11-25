@@ -14,6 +14,8 @@ public class GetProductByIdQueryHandlerTest
     private IProductsDbContext _productsDbContext = null!;
     private GetProductByIdQueryHandler _handler = null!;
 
+    private readonly Guid _categoryId = Guid.Parse("01234567-0123-0123-0123-012345678901");
+
     [TestInitialize]
     public void TestInit()
     {
@@ -27,8 +29,8 @@ public class GetProductByIdQueryHandlerTest
         // Arrange
         var products = new List<Product>
         {
-            new(Guid.NewGuid(), "Test1", 1.2m),
-            new(Guid.NewGuid(), "Test2", 4.5m)
+            new(Guid.NewGuid(), "Test1", 1.2m, _categoryId),
+            new(Guid.NewGuid(), "Test2", 4.5m, _categoryId)
         };
         var mockedProductDbSet = products.BuildMockDbSet();
         _productsDbContext.Products.Returns(mockedProductDbSet);
@@ -49,8 +51,8 @@ public class GetProductByIdQueryHandlerTest
         // Arrange
         var products = new List<Product>
         {
-            new(Guid.NewGuid(), "Test1", 1.2m),
-            new(Guid.NewGuid(), "Test2", 4.5m)
+            new(Guid.NewGuid(), "Test1", 1.2m, _categoryId),
+            new(Guid.NewGuid(), "Test2", 4.5m, _categoryId)
         };
         var mockedProductDbSet = products.BuildMockDbSet();
         _productsDbContext.Products.Returns(mockedProductDbSet);

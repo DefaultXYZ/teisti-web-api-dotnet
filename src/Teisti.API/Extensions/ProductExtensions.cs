@@ -1,4 +1,5 @@
 using Teisti.API.Models;
+using Teisti.API.Vertical.Categories;
 using Teisti.Domain.Models;
 
 namespace Teisti.API.Extensions;
@@ -7,6 +8,10 @@ public static class ProductExtensions
 {
     public static ProductResponse ToResponse(this Product product)
     {
-        return new ProductResponse(product.Id, product.Name, product.Price);
+        return new ProductResponse(
+            product.Id,
+            product.Name,
+            product.Price,
+            product.Category.ToResponse());
     }
 }
