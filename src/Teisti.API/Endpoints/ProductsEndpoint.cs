@@ -41,13 +41,11 @@ public static class ProductsEndpoint
     }
 
     private static async Task<CreatedAtRoute<ProductResponse>> PostNewProduct(
-        CreateProductRequest request,
+        CreateProductCommand command,
         CreateProductCommandHandler handler,
         CancellationToken cancellationToken)
     {
-        var insertedProduct = await handler.HandleAsync(
-            new CreateProductCommand(request.Name, request.Price, request.CategoryId),
-            cancellationToken);
+        var insertedProduct = await handler.HandleAsync(command, cancellationToken);
         return TypedResults.CreatedAtRoute(
             insertedProduct.ToResponse(),
             nameof(GetProductById),

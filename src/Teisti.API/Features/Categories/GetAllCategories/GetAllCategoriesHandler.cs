@@ -5,9 +5,7 @@ namespace Teisti.API.Features.Categories.GetAllCategories;
 
 public class GetAllCategoriesHandler(ICategoriesDbContext dbContext)
 {
-    public async Task<List<CategoryResponse>> HandleAsync(
-        GetAllCategoriesQuery query,
-        CancellationToken cancellationToken)
+    public async Task<List<CategoryResponse>> HandleAsync(CancellationToken cancellationToken)
     {
         var categories = await dbContext.Categories
             .AsNoTracking()

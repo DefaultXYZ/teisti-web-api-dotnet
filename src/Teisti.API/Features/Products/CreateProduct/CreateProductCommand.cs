@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Teisti.API.Models;
+namespace Teisti.API.Features.Products.CreateProduct;
 
-public record CreateProductRequest(
+public record CreateProductCommand(
     [Required] string Name,
     [Required, Range(0.01, double.MaxValue)]
     decimal Price,

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
@@ -26,7 +26,14 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\..\src\Teisti.API\Teisti.API.csproj" />
         <ProjectReference Include="..\..\src\Teisti.Application\Teisti.Application.csproj" />
     </ItemGroup>
+
+    <Target Name="DisableHotReloadBrowserTools" BeforeTargets="ResolveWebAssemblyProjectReferences">
+        <PropertyGroup>
+            <HotReloadBrowserToolsAssetPrefix />
+        </PropertyGroup>
+    </Target>
 
 </Project>

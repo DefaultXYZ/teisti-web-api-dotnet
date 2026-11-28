@@ -3,7 +3,7 @@ using Teisti.Domain.Models;
 
 namespace Teisti.API.Features.Categories;
 
-public record CategoryResponse(
+public sealed record CategoryResponse(
     Guid Id,
     string Name)
 {

@@ -1,3 +1,3 @@
 namespace Teisti.API.Features.Categories.GetCategoryById;
 
-public record GetCategoryByIdQuery(Guid Id);
+public sealed record GetCategoryByIdQuery(Guid Id);

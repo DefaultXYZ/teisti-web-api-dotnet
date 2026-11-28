@@ -1,5 +1,5 @@
-using Teisti.API.Features.Categories.GetAllCategories;
-using Teisti.API.Features.Categories.GetCategoryById;
+using Teisti.API.Features.Categories;
+using Teisti.API.Features.Products;
 
 namespace Teisti.API.Configuration;
 
@@ -7,9 +7,13 @@ public static class ApiExtensions
 {
     public static IServiceCollection AddEndpoints(this IServiceCollection services)
     {
-        services.AddTransient<GetAllCategoriesHandler>();
-        services.AddTransient<GetCategoryByIdHandler>();
         return services;
+    }
+
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        return services.AddCategories()
+            .AddProducts();
     }
 
     public static void SetupSwagger(this WebApplication app)

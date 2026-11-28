@@ -1,13 +1,14 @@
 using Microsoft.AspNetCore.Http.HttpResults;
+using Teisti.API.Abstractions;
 
 namespace Teisti.API.Features.Categories.GetCategoryById;
 
-public static class GetCategoryByIdEndpoint
+public sealed class GetCategoryByIdEndpoint : IAppEndpoint
 {
-    public static void AddInto(IEndpointRouteBuilder builder)
+    public static void AddInto(RouteGroupBuilder builder)
     {
-        builder.MapGet("/", HandleGetById)
-            .WithName(nameof(HandleGetById));
+        builder.MapGet("/{id:guid}", HandleGetById)
+            .WithName(nameof(GetCategoryById));
     }
 
     private static async Task<Results<Ok<CategoryResponse>, NotFound>> HandleGetById(

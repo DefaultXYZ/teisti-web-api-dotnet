@@ -1,4 +1,4 @@
-using Teisti.API.Vertical.Categories;
+using Teisti.API.Features.Categories;
 
 namespace Teisti.API.Models;
 

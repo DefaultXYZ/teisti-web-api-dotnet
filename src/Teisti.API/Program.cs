@@ -1,8 +1,7 @@
 using Teisti.API.Configuration;
 using Teisti.API.Endpoints;
-using Teisti.API.Features.Categories.GetAllCategories;
-using Teisti.API.Features.Categories.GetCategoryById;
-using Teisti.API.Vertical.Categories;
+using Teisti.API.Features.Categories;
+using Teisti.API.Features.Products;
 using Teisti.Application.Configuration;
 using Teisti.Infrastructure.Configuration;
 
@@ -15,6 +14,7 @@ builder.Services.AddOpenApi()
     .AddValidation()
     .AddInfrastructure(builder.Configuration)
     .AddApplication()
+    .AddFeatures()
     .AddEndpoints();
 
 var app = builder.Build();
@@ -28,11 +28,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-ProductsEndpoint.MapInto(app);
-
-var categories = app.MapGroup("/categories")
-    .WithTags("Categories");
-GetAllCategoriesEndpoint.AddInto(categories);
-GetCategoryByIdEndpoint.AddInto(categories);
+app.MapCategories()
+    .MapProducts();
 
 app.Run();

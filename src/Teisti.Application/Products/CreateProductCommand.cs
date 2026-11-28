@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Teisti.Application.Abstractions;
 using Teisti.Application.Database;
 using Teisti.Domain.Models;
@@ -5,7 +6,11 @@ using Teisti.Domain.Providers;
 
 namespace Teisti.Application.Products;
 
-public record CreateProductCommand(string Name, decimal Price, Guid CategoryId);
+public record CreateProductCommand(
+    [Required] string Name,
+    [Required, Range(0.01, double.MaxValue)]
+    decimal Price,
+    [Required] Guid CategoryId);
 
 public class CreateProductCommandHandler(
     IProductsDbContext productsDbContext,
