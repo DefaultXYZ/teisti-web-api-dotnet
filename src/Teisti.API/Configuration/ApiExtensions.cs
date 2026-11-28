@@ -1,9 +1,14 @@
+using Teisti.API.Features.Categories.GetAllCategories;
+using Teisti.API.Features.Categories.GetCategoryById;
+
 namespace Teisti.API.Configuration;
 
 public static class ApiExtensions
 {
     public static IServiceCollection AddEndpoints(this IServiceCollection services)
     {
+        services.AddTransient<GetAllCategoriesHandler>();
+        services.AddTransient<GetCategoryByIdHandler>();
         return services;
     }
 

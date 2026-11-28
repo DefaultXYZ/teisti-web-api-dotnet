@@ -1,5 +1,7 @@
 using Teisti.API.Configuration;
 using Teisti.API.Endpoints;
+using Teisti.API.Features.Categories.GetAllCategories;
+using Teisti.API.Features.Categories.GetCategoryById;
 using Teisti.API.Vertical.Categories;
 using Teisti.Application.Configuration;
 using Teisti.Infrastructure.Configuration;
@@ -27,5 +29,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 ProductsEndpoint.MapInto(app);
-CategoriesEndpoint.MapInto(app);
+
+var categories = app.MapGroup("/categories")
+    .WithTags("Categories");
+GetAllCategoriesEndpoint.AddInto(categories);
+GetCategoryByIdEndpoint.AddInto(categories);
+
 app.Run();
