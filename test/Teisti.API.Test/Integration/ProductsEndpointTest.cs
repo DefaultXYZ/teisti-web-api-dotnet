@@ -4,7 +4,7 @@ using Teisti.API.Models;
 using Teisti.API.Test.Configuration;
 using Teisti.Domain.Models;
 
-namespace Teisti.API.Test.Endpoints;
+namespace Teisti.API.Test.Integration;
 
 public sealed class ProductsEndpointTest : IAsyncLifetime
 {

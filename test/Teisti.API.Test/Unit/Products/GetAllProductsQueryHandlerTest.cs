@@ -4,26 +4,24 @@ using Teisti.Application.Database;
 using Teisti.Application.Products;
 using Teisti.Domain.Models;
 
-namespace Teisti.Application.Test.Products;
+namespace Teisti.API.Test.Unit.Products;
 
-[TestClass]
-public class GetAllProductsQueryHandlerTest
+public sealed class GetAllProductsQueryHandlerTest
 {
-    public TestContext TestContext { get; set; }
+    private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
-    private IProductsDbContext _productsDbContext = null!;
-    private GetAllProductsQueryHandler _handler = null!;
+    private readonly IProductsDbContext _productsDbContext;
+    private readonly GetAllProductsQueryHandler _handler;
 
     private readonly Guid _categoryId = Guid.Parse("01234567-0123-0123-0123-012345678901");
 
-    [TestInitialize]
-    public void TestInit()
+    public GetAllProductsQueryHandlerTest()
     {
         _productsDbContext = Substitute.For<IProductsDbContext>();
         _handler = new GetAllProductsQueryHandler(_productsDbContext);
     }
 
-    [TestMethod]
+    [Fact]
     public async Task HandleAsync_HasProducts_ShouldReturnAll()
     {
         // Arrange
@@ -36,13 +34,13 @@ public class GetAllProductsQueryHandlerTest
         _productsDbContext.Products.Returns(mockedProductDbSet);
 
         // Act
-        var result = await _handler.HandleAsync(new GetAllProductsQuery(), TestContext.CancellationToken);
+        var result = await _handler.HandleAsync(new GetAllProductsQuery(), CancellationToken);
 
         // Assert
-        Assert.AreSequenceEqual(expected, result);
+        Assert.Equal(expected, result);
     }
 
-    [TestMethod]
+    [Fact]
     public async Task HandleAsync_NoProducts_ShouldReturnEmpty()
     {
         // Arrange
@@ -51,9 +49,9 @@ public class GetAllProductsQueryHandlerTest
         _productsDbContext.Products.Returns(mockedProductDbSet);
 
         // Act
-        var result = await _handler.HandleAsync(new GetAllProductsQuery(), TestContext.CancellationToken);
+        var result = await _handler.HandleAsync(new GetAllProductsQuery(), CancellationToken);
 
         // Assert
-        Assert.IsEmpty(result);
+        Assert.Empty(result);
     }
 }

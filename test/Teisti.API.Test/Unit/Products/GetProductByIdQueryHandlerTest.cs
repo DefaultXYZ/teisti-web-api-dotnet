@@ -4,26 +4,24 @@ using Teisti.Application.Database;
 using Teisti.Application.Products;
 using Teisti.Domain.Models;
 
-namespace Teisti.Application.Test.Products;
+namespace Teisti.API.Test.Unit.Products;
 
-[TestClass]
-public class GetProductByIdQueryHandlerTest
+public sealed class GetProductByIdQueryHandlerTest
 {
-    public TestContext TestContext { get; set; }
+    private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
-    private IProductsDbContext _productsDbContext = null!;
-    private GetProductByIdQueryHandler _handler = null!;
+    private readonly IProductsDbContext _productsDbContext;
+    private readonly GetProductByIdQueryHandler _handler;
 
     private readonly Guid _categoryId = Guid.Parse("01234567-0123-0123-0123-012345678901");
 
-    [TestInitialize]
-    public void TestInit()
+    public GetProductByIdQueryHandlerTest()
     {
         _productsDbContext = Substitute.For<IProductsDbContext>();
         _handler = new GetProductByIdQueryHandler(_productsDbContext);
     }
 
-    [TestMethod]
+    [Fact]
     public async Task HandleAsync_HasProduct_ShouldReturn()
     {
         // Arrange
@@ -39,13 +37,13 @@ public class GetProductByIdQueryHandlerTest
         // Act
         var result = await _handler.HandleAsync(
             new GetProductByIdQuery(expected.Id),
-            TestContext.CancellationToken);
+            CancellationToken);
 
         // Assert
-        Assert.AreEqual(expected, result);
+        Assert.Equal(expected, result);
     }
 
-    [TestMethod]
+    [Fact]
     public async Task HandleAsync_NoProduct_ShouldReturnNull()
     {
         // Arrange
@@ -60,9 +58,9 @@ public class GetProductByIdQueryHandlerTest
         // Act
         var result = await _handler.HandleAsync(
             new GetProductByIdQuery(Guid.NewGuid()),
-            TestContext.CancellationToken);
+            CancellationToken);
 
         // Assert
-        Assert.IsNull(result);
+        Assert.Null(result);
     }
 }

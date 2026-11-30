@@ -5,28 +5,26 @@ using Teisti.Application.Products;
 using Teisti.Domain.Models;
 using Teisti.Domain.Providers;
 
-namespace Teisti.Application.Test.Products;
+namespace Teisti.API.Test.Unit.Products;
 
-[TestClass]
-public class CreateProductCommandHandlerTest
+public sealed class CreateProductCommandHandlerTest
 {
-    public TestContext TestContext { get; set; }
+    private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
-    private IProductsDbContext _productsDbContext = null!;
-    private IIdProvider _idProvider = null!;
-    private CreateProductCommandHandler _handler = null!;
+    private readonly IProductsDbContext _productsDbContext;
+    private readonly IIdProvider _idProvider;
+    private readonly CreateProductCommandHandler _handler;
 
     private readonly Guid _categoryId = Guid.Parse("01234567-0123-0123-0123-012345678901");
 
-    [TestInitialize]
-    public void TestInit()
+    public CreateProductCommandHandlerTest()
     {
         _productsDbContext = Substitute.For<IProductsDbContext>();
         _idProvider = Substitute.For<IIdProvider>();
         _handler = new CreateProductCommandHandler(_productsDbContext, _idProvider);
     }
 
-    [TestMethod]
+    [Fact]
     public async Task HandleAsync_IsValid_ShouldInvokeAddAsync()
     {
         // Arrange
@@ -44,7 +42,7 @@ public class CreateProductCommandHandlerTest
         // Act
         await _handler.HandleAsync(
             new CreateProductCommand(expected.Name, expected.Price, _categoryId),
-            TestContext.CancellationToken);
+            CancellationToken);
 
         // Assert
         await _productsDbContext.Products.Received()
@@ -56,7 +54,7 @@ public class CreateProductCommandHandlerTest
                 Arg.Any<CancellationToken>());
     }
 
-    [TestMethod]
+    [Fact]
     public async Task HandleAsync_IsValid_ShouldInvokeApplyChanges()
     {
         // Arrange
@@ -74,13 +72,13 @@ public class CreateProductCommandHandlerTest
         // Act
         await _handler.HandleAsync(
             new CreateProductCommand(expected.Name, expected.Price, _categoryId),
-            TestContext.CancellationToken);
+            CancellationToken);
 
         // Assert
-        await _productsDbContext.Received().ApplyChangesAsync(TestContext.CancellationToken);
+        await _productsDbContext.Received().ApplyChangesAsync(CancellationToken);
     }
 
-    [TestMethod]
+    [Fact]
     public async Task HandleAsync_IsValid_ShouldReturnNewProduct()
     {
         // Arrange
@@ -98,12 +96,12 @@ public class CreateProductCommandHandlerTest
         // Act
         var result = await _handler.HandleAsync(
             new CreateProductCommand(expected.Name, expected.Price, _categoryId),
-            TestContext.CancellationToken);
+            CancellationToken);
 
         // Assert
-        Assert.AreEqual(expected.Id, result.Id);
-        Assert.AreEqual(expected.Name, result.Name);
-        Assert.AreEqual(expected.Price, result.Price);
-        Assert.AreEqual(expected.CategoryId, _categoryId);
+        Assert.Equal(expected.Id, result.Id);
+        Assert.Equal(expected.Name, result.Name);
+        Assert.Equal(expected.Price, result.Price);
+        Assert.Equal(expected.CategoryId, _categoryId);
     }
 }
