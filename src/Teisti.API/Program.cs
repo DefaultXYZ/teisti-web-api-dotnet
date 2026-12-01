@@ -1,5 +1,4 @@
 using Teisti.API.Configuration;
-using Teisti.API.Endpoints;
 using Teisti.API.Features.Categories;
 using Teisti.API.Features.Products;
 using Teisti.Application.Configuration;
