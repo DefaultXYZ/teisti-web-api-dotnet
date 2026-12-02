@@ -13,7 +13,9 @@ public sealed class ProductsEndpointTest : IAsyncLifetime
 
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
-    private readonly Guid _categoryId = Guid.Parse("01234567-0123-0123-0123-012345678901");
+    private readonly Category _category = new(
+        Guid.Parse("01234567-0123-0123-0123-012345678901"),
+        "Test Category");
 
     public async ValueTask InitializeAsync()
     {
@@ -37,13 +39,13 @@ public sealed class ProductsEndpointTest : IAsyncLifetime
         // Arrange
         var categories = new List<Category>
         {
-            new(_categoryId, "Burger")
+            _category
         };
         var products = new List<Product>
         {
-            new(Guid.NewGuid(), "Test1", 1.2m, _categoryId),
-            new(Guid.NewGuid(), "Test2", 2.3m, _categoryId),
-            new(Guid.NewGuid(), "Test3", 3.4m, _categoryId)
+            new(Guid.NewGuid(), "Test1", 1.2m, _category),
+            new(Guid.NewGuid(), "Test2", 2.3m, _category),
+            new(Guid.NewGuid(), "Test3", 3.4m, _category)
         };
         await _factory.ExecuteDbAction(async context =>
         {
@@ -68,7 +70,7 @@ public sealed class ProductsEndpointTest : IAsyncLifetime
         // Arrange
         var categories = new List<Category>
         {
-            new(_categoryId, "Burger")
+            _category
         };
         await _factory.ExecuteDbAction(async context =>
         {
@@ -76,7 +78,7 @@ public sealed class ProductsEndpointTest : IAsyncLifetime
         });
         var postMessage = await _client.PostAsJsonAsync(
             "products/",
-            new { name = "Sushi", price = 42.01m, categoryId = _categoryId.ToString() },
+            new { name = "Sushi", price = 42.01m, categoryId = _category.Id.ToString() },
             CancellationToken);
         Assert.Equal(HttpStatusCode.Created, postMessage.StatusCode);
 

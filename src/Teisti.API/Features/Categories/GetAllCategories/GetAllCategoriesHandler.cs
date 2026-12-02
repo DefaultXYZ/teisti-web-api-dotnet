@@ -10,8 +10,9 @@ public class GetAllCategoriesHandler(ICategoriesDbContext dbContext)
         var categories = await dbContext.Categories
             .AsNoTracking()
             .OrderBy(c => c.Name)
-            .Select(CategoryResponse.FromCategory)
             .ToListAsync(cancellationToken);
-        return categories;
+        return categories
+            .Select(CategoryResponse.FromCategory)
+            .ToList();
     }
 }

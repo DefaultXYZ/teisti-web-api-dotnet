@@ -1,7 +1,6 @@
 using Teisti.API.Configuration;
 using Teisti.API.Features.Categories;
 using Teisti.API.Features.Products;
-using Teisti.Application.Configuration;
 using Teisti.Infrastructure.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,7 +11,6 @@ builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true);
 builder.Services.AddOpenApi()
     .AddValidation()
     .AddInfrastructure(builder.Configuration)
-    .AddApplication()
     .AddFeatures()
     .AddEndpoints();
 

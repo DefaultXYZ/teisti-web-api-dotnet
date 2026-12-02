@@ -19,4 +19,17 @@ public class Product
         Price = price;
         CategoryId = categoryId;
     }
+
+    public Product(
+        Guid id,
+        string name,
+        decimal price,
+        Category category) : this(
+        id,
+        name,
+        price,
+        category.Id)
+    {
+        Category = category;
+    }
 }

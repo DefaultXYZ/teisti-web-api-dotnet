@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using Teisti.API.Abstractions;
-using Teisti.API.Extensions;
 
 namespace Teisti.API.Features.Products.GetProductById;
 

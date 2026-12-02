@@ -9,9 +9,10 @@ public class GetProductByIdHandler(IProductsDbContext dbContext)
         GetProductByIdQuery query,
         CancellationToken cancellationToken)
     {
-        return await dbContext.Products
+        var product = await dbContext.Products
+            .AsNoTracking()
             .Where(p => p.Id == query.Id)
-            .Select(ProductResponse.FromProduct)
             .FirstOrDefaultAsync(cancellationToken);
+        return product != null ? ProductResponse.FromProduct(product) : null;
     }
 }

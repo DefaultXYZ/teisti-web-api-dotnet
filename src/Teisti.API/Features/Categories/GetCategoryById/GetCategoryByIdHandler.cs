@@ -10,9 +10,10 @@ public class GetCategoryByIdHandler(
         GetCategoryByIdQuery query,
         CancellationToken cancellationToken)
     {
-        return await dbContext.Categories
+        var category = await dbContext.Categories
+            .AsNoTracking()
             .Where(c => c.Id == query.Id)
-            .Select(CategoryResponse.FromCategory)
             .FirstOrDefaultAsync(cancellationToken);
+        return category != null ? CategoryResponse.FromCategory(category) : null;
     }
 }

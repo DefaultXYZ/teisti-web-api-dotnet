@@ -8,7 +8,8 @@ public static class ProductsConfiguration
 {
     public static IServiceCollection AddProducts(this IServiceCollection services)
     {
-        return services.AddTransient<CreateProductHandler>()
+        return services
+            .AddTransient<CreateProductHandler>()
             .AddTransient<GetProductByIdHandler>()
             .AddTransient<GetAllProductsHandler>();
     }

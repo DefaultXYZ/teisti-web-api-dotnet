@@ -1,40 +1,44 @@
 using MockQueryable.NSubstitute;
 using NSubstitute;
+using Teisti.API.Features.Products;
+using Teisti.API.Features.Products.GetAllProducts;
 using Teisti.Application.Database;
-using Teisti.Application.Products;
 using Teisti.Domain.Models;
 
 namespace Teisti.API.Test.Unit.Products;
 
-public sealed class GetAllProductsQueryHandlerTest
+public sealed class GetAllProductsHandlerTest
 {
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
     private readonly IProductsDbContext _productsDbContext;
-    private readonly GetAllProductsQueryHandler _handler;
+    private readonly GetAllProductsHandler _handler;
 
-    private readonly Guid _categoryId = Guid.Parse("01234567-0123-0123-0123-012345678901");
+    private readonly Category _category = new(
+        Guid.Parse("01234567-0123-0123-0123-012345678901"),
+        "Test Category");
 
-    public GetAllProductsQueryHandlerTest()
+    public GetAllProductsHandlerTest()
     {
         _productsDbContext = Substitute.For<IProductsDbContext>();
-        _handler = new GetAllProductsQueryHandler(_productsDbContext);
+        _handler = new GetAllProductsHandler(_productsDbContext);
     }
 
     [Fact]
     public async Task HandleAsync_HasProducts_ShouldReturnAll()
     {
         // Arrange
-        var expected = new List<Product>
+        var products = new List<Product>
         {
-            new(Guid.NewGuid(), "Test1", 1.2m, _categoryId),
-            new(Guid.NewGuid(), "Test2", 4.5m, _categoryId)
+            new(Guid.NewGuid(), "Test1", 1.2m, _category),
+            new(Guid.NewGuid(), "Test2", 4.5m, _category)
         };
-        var mockedProductDbSet = expected.BuildMockDbSet();
+        var mockedProductDbSet = products.BuildMockDbSet();
         _productsDbContext.Products.Returns(mockedProductDbSet);
+        var expected = products.Select(ProductResponse.FromProduct);
 
         // Act
-        var result = await _handler.HandleAsync(new GetAllProductsQuery(), CancellationToken);
+        var result = await _handler.HandleAsync(CancellationToken);
 
         // Assert
         Assert.Equal(expected, result);
@@ -49,7 +53,7 @@ public sealed class GetAllProductsQueryHandlerTest
         _productsDbContext.Products.Returns(mockedProductDbSet);
 
         // Act
-        var result = await _handler.HandleAsync(new GetAllProductsQuery(), CancellationToken);
+        var result = await _handler.HandleAsync(CancellationToken);
 
         // Assert
         Assert.Empty(result);

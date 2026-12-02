@@ -12,7 +12,8 @@ public static class ApiExtensions
 
     public static IServiceCollection AddFeatures(this IServiceCollection services)
     {
-        return services.AddCategories()
+        return services
+            .AddCategories()
             .AddProducts();
     }
 

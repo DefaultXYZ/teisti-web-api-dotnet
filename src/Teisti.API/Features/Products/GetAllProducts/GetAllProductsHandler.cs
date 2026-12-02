@@ -7,9 +7,13 @@ public class GetAllProductsHandler(IProductsDbContext dbContext)
 {
     public async Task<List<ProductResponse>> HandleAsync(CancellationToken cancellationToken)
     {
-        return await dbContext.Products
+        var products = await dbContext.Products
+            .AsNoTracking()
+            .Include(p => p.Category)
             .OrderBy(p => p.Name)
-            .Select(ProductResponse.FromProduct)
             .ToListAsync(cancellationToken);
+        return products
+            .Select(ProductResponse.FromProduct)
+            .ToList();
     }
 }

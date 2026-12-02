@@ -16,9 +16,11 @@ public class CreateProductHandler(
         var newProduct = new Product(idProvider.NewId(), command.Name, command.Price, command.CategoryId);
         await dbContext.Products.AddAsync(newProduct, cancellationToken);
         await dbContext.ApplyChangesAsync(cancellationToken);
-        return await dbContext.Products
+        var insertedProduct = await dbContext.Products
+            .AsNoTracking()
             .Where(p => p.Id == newProduct.Id)
-            .Select(ProductResponse.FromProduct)
+            .Include(p => p.Category)
             .FirstAsync(cancellationToken);
+        return ProductResponse.FromProduct(insertedProduct);
     }
 }
