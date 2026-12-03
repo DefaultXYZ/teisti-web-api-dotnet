@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Teisti.Infrastructure.Migrations
+namespace Teisti.API.Database.Migrations
 {
     /// <inheritdoc />
     public partial class AddCategories : Migration

@@ -13,11 +13,16 @@
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
         <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.3.1" />
+        <PackageReference Include="EFCore.NamingConventions" Version="10.0.1" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Teisti.API.Test" />
     </ItemGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\Teisti.Application\Teisti.Application.csproj" />
-        <ProjectReference Include="..\Teisti.Infrastructure\Teisti.Infrastructure.csproj" />
     </ItemGroup>
 
 </Project>

@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using Teisti.Infrastructure.Database;
+using Teisti.API.Database;
 
 #nullable disable
 
-namespace Teisti.Infrastructure.Migrations
+namespace Teisti.API.Database.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
     [Migration("20261124133951_AddCategories")]

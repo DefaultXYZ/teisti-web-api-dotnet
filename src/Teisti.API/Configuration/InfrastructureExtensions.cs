@@ -1,11 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
+using Teisti.API.Database;
 using Teisti.Application.Database;
-using Teisti.Infrastructure.Database;
 
-namespace Teisti.Infrastructure.Configuration;
+namespace Teisti.API.Configuration;
 
 public static class InfrastructureExtensions
 {

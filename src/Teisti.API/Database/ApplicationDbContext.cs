@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
+using Teisti.API.Database.Configurations;
 using Teisti.Application.Database;
 using Teisti.Domain.Models;
-using Teisti.Infrastructure.Database.Configurations;
 
-namespace Teisti.Infrastructure.Database;
+namespace Teisti.API.Database;
 
 internal class ApplicationDbContext(
     DbContextOptions<ApplicationDbContext> options) : DbContext(options),

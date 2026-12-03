@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Teisti.Domain.Models;
 
-namespace Teisti.Infrastructure.Database.Configurations;
+namespace Teisti.API.Database.Configurations;
 
 public class ProductEntityConfiguration : IEntityTypeConfiguration<Product>
 {

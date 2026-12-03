@@ -1,7 +1,6 @@
 using Teisti.API.Configuration;
 using Teisti.API.Features.Categories;
 using Teisti.API.Features.Products;
-using Teisti.Infrastructure.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
 
