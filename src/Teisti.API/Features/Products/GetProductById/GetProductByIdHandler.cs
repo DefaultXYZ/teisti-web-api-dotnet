@@ -11,6 +11,7 @@ public class GetProductByIdHandler(IProductsDbContext dbContext)
     {
         var product = await dbContext.Products
             .AsNoTracking()
+            .Include(p => p.Category)
             .Where(p => p.Id == query.Id)
             .FirstOrDefaultAsync(cancellationToken);
         return product != null ? ProductResponse.FromProduct(product) : null;
