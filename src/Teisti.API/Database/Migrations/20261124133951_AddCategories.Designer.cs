@@ -25,7 +25,7 @@ namespace Teisti.API.Database.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Teisti.Domain.Models.Category", b =>
+            modelBuilder.Entity("Teisti.API.Models.Category", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -43,7 +43,7 @@ namespace Teisti.API.Database.Migrations
                     b.ToTable("categories", (string)null);
                 });
 
-            modelBuilder.Entity("Teisti.Domain.Models.Product", b =>
+            modelBuilder.Entity("Teisti.API.Models.Product", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -73,9 +73,9 @@ namespace Teisti.API.Database.Migrations
                     b.ToTable("products", (string)null);
                 });
 
-            modelBuilder.Entity("Teisti.Domain.Models.Product", b =>
+            modelBuilder.Entity("Teisti.API.Models.Product", b =>
                 {
-                    b.HasOne("Teisti.Domain.Models.Category", "Category")
+                    b.HasOne("Teisti.API.Models.Category", "Category")
                         .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)

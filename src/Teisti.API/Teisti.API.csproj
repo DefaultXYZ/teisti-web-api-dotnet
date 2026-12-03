@@ -21,9 +21,4 @@
     <ItemGroup>
         <InternalsVisibleTo Include="Teisti.API.Test" />
     </ItemGroup>
-
-    <ItemGroup>
-        <ProjectReference Include="..\Teisti.Domain\Teisti.Domain.csproj" />
-    </ItemGroup>
-
 </Project>

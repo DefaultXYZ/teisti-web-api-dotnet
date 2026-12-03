@@ -1,5 +1,4 @@
 <Solution>
-  <Project Path="src/Teisti.API/Teisti.API.csproj" />
-  <Project Path="src/Teisti.Domain/Teisti.Domain.csproj" />
-  <Project Path="test/Teisti.API.Test/Teisti.API.Test.csproj" />
+    <Project Path="src/Teisti.API/Teisti.API.csproj" />
+    <Project Path="test/Teisti.API.Test/Teisti.API.Test.csproj" />
 </Solution>

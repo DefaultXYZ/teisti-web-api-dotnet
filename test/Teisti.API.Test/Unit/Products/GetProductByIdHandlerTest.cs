@@ -3,7 +3,7 @@ using NSubstitute;
 using Teisti.API.Database;
 using Teisti.API.Features.Products;
 using Teisti.API.Features.Products.GetProductById;
-using Teisti.Domain.Models;
+using Teisti.API.Models;
 
 namespace Teisti.API.Test.Unit.Products;
 

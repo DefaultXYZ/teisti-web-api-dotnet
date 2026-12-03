@@ -1,5 +1,5 @@
 using Teisti.API.Features.Categories;
-using Teisti.Domain.Models;
+using Teisti.API.Models;
 
 namespace Teisti.API.Features.Products;
 

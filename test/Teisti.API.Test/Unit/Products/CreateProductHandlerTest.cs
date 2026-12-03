@@ -3,8 +3,8 @@ using MockQueryable.NSubstitute;
 using NSubstitute;
 using Teisti.API.Database;
 using Teisti.API.Features.Products.CreateProduct;
+using Teisti.API.Models;
 using Teisti.API.Providers;
-using Teisti.Domain.Models;
 
 namespace Teisti.API.Test.Unit.Products;
 

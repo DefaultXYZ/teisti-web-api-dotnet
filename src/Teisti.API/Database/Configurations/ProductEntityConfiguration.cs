@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Teisti.Domain.Models;
+using Teisti.API.Models;
 
 namespace Teisti.API.Database.Configurations;
 

@@ -25,7 +25,7 @@ namespace Teisti.API.Database.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Teisti.Domain.Models.Product", b =>
+            modelBuilder.Entity("Teisti.API.Models.Product", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()

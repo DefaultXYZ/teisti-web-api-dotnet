@@ -1,4 +1,4 @@
-using Teisti.Domain.Models;
+using Category = Teisti.API.Models.Category;
 
 namespace Teisti.API.Features.Categories;
 

@@ -1,8 +1,8 @@
 using System.Net;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Teisti.API.Features.Products;
+using Teisti.API.Models;
 using Teisti.API.Test.Configuration;
-using Teisti.Domain.Models;
 
 namespace Teisti.API.Test.Integration;
 
