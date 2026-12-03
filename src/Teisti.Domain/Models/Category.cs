@@ -2,8 +2,8 @@ namespace Teisti.Domain.Models;
 
 public class Category
 {
-    public Guid Id;
-    public string Name;
+    public Guid Id { get; private set; }
+    public string Name { get; private set; }
 
     public Category(Guid id, string name)
     {

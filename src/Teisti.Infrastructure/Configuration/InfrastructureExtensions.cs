@@ -3,9 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
 using Teisti.Application.Database;
-using Teisti.Domain.Providers;
 using Teisti.Infrastructure.Database;
-using Teisti.Infrastructure.Providers;
 
 namespace Teisti.Infrastructure.Configuration;
 
@@ -25,7 +23,6 @@ public static class InfrastructureExtensions
         services.AddDbContext<ApplicationDbContext>(builder =>
             builder.UseNpgsql(connectionStringBuilder.ConnectionString)
                 .UseSnakeCaseNamingConvention());
-        services.AddScoped<IIdProvider, IdProvider>();
         services.AddScoped<ICategoriesDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
         services.AddScoped<IProductsDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
         return services;

@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using Teisti.API.Providers;
 using Teisti.Application.Database;
 using Teisti.Domain.Models;
-using Teisti.Domain.Providers;
 
 namespace Teisti.API.Features.Products.CreateProduct;
 

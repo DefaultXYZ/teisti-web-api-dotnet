@@ -2,9 +2,9 @@ using Microsoft.EntityFrameworkCore.ChangeTracking;
 using MockQueryable.NSubstitute;
 using NSubstitute;
 using Teisti.API.Features.Products.CreateProduct;
+using Teisti.API.Providers;
 using Teisti.Application.Database;
 using Teisti.Domain.Models;
-using Teisti.Domain.Providers;
 
 namespace Teisti.API.Test.Unit.Products;
 

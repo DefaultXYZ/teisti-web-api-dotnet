@@ -10,6 +10,7 @@ builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true);
 
 builder.Services.AddOpenApi()
     .AddValidation()
+    .AddProviders()
     .AddInfrastructure(builder.Configuration)
     .AddFeatures()
     .AddEndpoints();
