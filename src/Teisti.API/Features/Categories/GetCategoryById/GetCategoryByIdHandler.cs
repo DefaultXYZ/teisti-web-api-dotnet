@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using Teisti.Application.Database;
+using Teisti.API.Database;
 
 namespace Teisti.API.Features.Categories.GetCategoryById;
 
 public class GetCategoryByIdHandler(
-    ICategoriesDbContext dbContext)
+    IApplicationDbContext dbContext)
 {
     public async Task<CategoryResponse?> HandleAsync(
         GetCategoryByIdQuery query,

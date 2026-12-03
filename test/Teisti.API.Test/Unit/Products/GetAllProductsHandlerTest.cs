@@ -1,8 +1,8 @@
 using MockQueryable.NSubstitute;
 using NSubstitute;
+using Teisti.API.Database;
 using Teisti.API.Features.Products;
 using Teisti.API.Features.Products.GetAllProducts;
-using Teisti.Application.Database;
 using Teisti.Domain.Models;
 
 namespace Teisti.API.Test.Unit.Products;
@@ -11,7 +11,7 @@ public sealed class GetAllProductsHandlerTest
 {
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
-    private readonly IProductsDbContext _productsDbContext;
+    private readonly IApplicationDbContext _dbContext;
     private readonly GetAllProductsHandler _handler;
 
     private readonly Category _category = new(
@@ -20,8 +20,8 @@ public sealed class GetAllProductsHandlerTest
 
     public GetAllProductsHandlerTest()
     {
-        _productsDbContext = Substitute.For<IProductsDbContext>();
-        _handler = new GetAllProductsHandler(_productsDbContext);
+        _dbContext = Substitute.For<IApplicationDbContext>();
+        _handler = new GetAllProductsHandler(_dbContext);
     }
 
     [Fact]
@@ -34,7 +34,7 @@ public sealed class GetAllProductsHandlerTest
             new(Guid.NewGuid(), "Test2", 4.5m, _category)
         };
         var mockedProductDbSet = products.BuildMockDbSet();
-        _productsDbContext.Products.Returns(mockedProductDbSet);
+        _dbContext.Products.Returns(mockedProductDbSet);
         var expected = products.Select(ProductResponse.FromProduct);
 
         // Act
@@ -50,7 +50,7 @@ public sealed class GetAllProductsHandlerTest
         // Arrange
         var expected = new List<Product>();
         var mockedProductDbSet = expected.BuildMockDbSet();
-        _productsDbContext.Products.Returns(mockedProductDbSet);
+        _dbContext.Products.Returns(mockedProductDbSet);
 
         // Act
         var result = await _handler.HandleAsync(CancellationToken);

@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using Teisti.Application.Database;
+using Teisti.API.Database;
 
 namespace Teisti.API.Features.Products.GetAllProducts;
 
-public class GetAllProductsHandler(IProductsDbContext dbContext)
+public class GetAllProductsHandler(IApplicationDbContext dbContext)
 {
     public async Task<List<ProductResponse>> HandleAsync(CancellationToken cancellationToken)
     {

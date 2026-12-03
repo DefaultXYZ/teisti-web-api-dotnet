@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using Teisti.Application.Database;
+using Teisti.API.Database;
 
 namespace Teisti.API.Features.Products.GetProductById;
 
-public class GetProductByIdHandler(IProductsDbContext dbContext)
+public class GetProductByIdHandler(IApplicationDbContext dbContext)
 {
     public async Task<ProductResponse?> HandleAsync(
         GetProductByIdQuery query,

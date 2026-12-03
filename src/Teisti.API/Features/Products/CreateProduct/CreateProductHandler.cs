@@ -1,12 +1,12 @@
 using Microsoft.EntityFrameworkCore;
+using Teisti.API.Database;
 using Teisti.API.Providers;
-using Teisti.Application.Database;
 using Teisti.Domain.Models;
 
 namespace Teisti.API.Features.Products.CreateProduct;
 
 public class CreateProductHandler(
-    IProductsDbContext dbContext,
+    IApplicationDbContext dbContext,
     IIdProvider idProvider)
 {
     public async Task<ProductResponse> HandleAsync(

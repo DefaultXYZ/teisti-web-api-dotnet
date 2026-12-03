@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Teisti.API.Database;
-using Teisti.Application.Database;
 
 namespace Teisti.API.Configuration;
 
@@ -18,11 +17,9 @@ public static class InfrastructureExtensions
             Username = configurationManager["Db:User"],
             Password = configurationManager["Db:Password"]
         };
-        services.AddDbContext<ApplicationDbContext>(builder =>
+        services.AddDbContext<IApplicationDbContext, ApplicationDbContext>(builder =>
             builder.UseNpgsql(connectionStringBuilder.ConnectionString)
                 .UseSnakeCaseNamingConvention());
-        services.AddScoped<ICategoriesDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
-        services.AddScoped<IProductsDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
         return services;
     }
 

@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using Teisti.Application.Database;
+using Teisti.API.Database;
 
 namespace Teisti.API.Features.Categories.GetAllCategories;
 
-public class GetAllCategoriesHandler(ICategoriesDbContext dbContext)
+public class GetAllCategoriesHandler(IApplicationDbContext dbContext)
 {
     public async Task<List<CategoryResponse>> HandleAsync(CancellationToken cancellationToken)
     {

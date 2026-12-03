@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using MockQueryable.NSubstitute;
 using NSubstitute;
+using Teisti.API.Database;
 using Teisti.API.Features.Products.CreateProduct;
 using Teisti.API.Providers;
-using Teisti.Application.Database;
 using Teisti.Domain.Models;
 
 namespace Teisti.API.Test.Unit.Products;
@@ -12,7 +12,7 @@ public sealed class CreateProductHandlerTest
 {
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
-    private readonly IProductsDbContext _productsDbContext;
+    private readonly IApplicationDbContext _dbContext;
     private readonly IIdProvider _idProvider;
 
     private readonly CreateProductHandler _sut;
@@ -23,11 +23,11 @@ public sealed class CreateProductHandlerTest
 
     public CreateProductHandlerTest()
     {
-        _productsDbContext = Substitute.For<IProductsDbContext>();
+        _dbContext = Substitute.For<IApplicationDbContext>();
         _idProvider = Substitute.For<IIdProvider>();
         MockDatabase();
 
-        _sut = new CreateProductHandler(_productsDbContext, _idProvider);
+        _sut = new CreateProductHandler(_dbContext, _idProvider);
     }
 
     [Fact]
@@ -44,7 +44,7 @@ public sealed class CreateProductHandlerTest
             CancellationToken);
 
         // Assert
-        await _productsDbContext.Products.Received()
+        await _dbContext.Products.Received()
             .AddAsync(
                 Arg.Is<Product>(product => product.Id == expectedId &&
                                            product.Name == expected.Name &&
@@ -67,7 +67,7 @@ public sealed class CreateProductHandlerTest
             CancellationToken);
 
         // Assert
-        await _productsDbContext.Received()
+        await _dbContext.Received()
             .ApplyChangesAsync(CancellationToken);
     }
 
@@ -109,6 +109,6 @@ public sealed class CreateProductHandlerTest
                 return default(ValueTask<EntityEntry<Product>>);
             });
 #pragma warning restore CA2012
-        _productsDbContext.Products.Returns(mockedProductDbSet);
+        _dbContext.Products.Returns(mockedProductDbSet);
     }
 }

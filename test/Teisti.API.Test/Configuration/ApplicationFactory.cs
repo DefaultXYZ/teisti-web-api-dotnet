@@ -13,11 +13,11 @@ public sealed class ApplicationFactory : WebApplicationFactory<Program>, IAsyncL
 
     public async ValueTask InitializeAsync()
     {
-        await ExecuteDbAction(async context =>
-        {
-            await context.Database.EnsureDeletedAsync();
-            await context.Database.MigrateAsync();
-        });
+        await using var scope = Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        await dbContext.Database.EnsureDeletedAsync();
+        await dbContext.Database.MigrateAsync();
+        await dbContext.ApplyChangesAsync();
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -25,17 +25,17 @@ public sealed class ApplicationFactory : WebApplicationFactory<Program>, IAsyncL
         builder.ConfigureTestServices(services =>
         {
             services.RemoveAll<DbContextOptions<ApplicationDbContext>>();
-            services.AddDbContext<ApplicationDbContext>(options =>
+            services.AddDbContext<IApplicationDbContext, ApplicationDbContext>(options =>
                 options.UseNpgsql(ConnectionString)
                     .UseSnakeCaseNamingConvention());
         });
     }
 
-    internal async Task ExecuteDbAction(Func<ApplicationDbContext, Task> action)
+    internal async Task ExecuteDbAction(Func<IApplicationDbContext, Task> action)
     {
         await using var scope = Services.CreateAsyncScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var dbContext = scope.ServiceProvider.GetRequiredService<IApplicationDbContext>();
         await action.Invoke(dbContext);
-        await dbContext.SaveChangesAsync();
+        await dbContext.ApplyChangesAsync();
     }
 }

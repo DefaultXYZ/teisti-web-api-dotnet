@@ -1,8 +1,8 @@
 using MockQueryable.NSubstitute;
 using NSubstitute;
+using Teisti.API.Database;
 using Teisti.API.Features.Products;
 using Teisti.API.Features.Products.GetProductById;
-using Teisti.Application.Database;
 using Teisti.Domain.Models;
 
 namespace Teisti.API.Test.Unit.Products;
@@ -11,7 +11,7 @@ public sealed class GetProductByIdHandlerTest
 {
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
-    private readonly IProductsDbContext _productsDbContext;
+    private readonly IApplicationDbContext _dbContext;
     private readonly GetProductByIdHandler _handler;
 
     private readonly Category _category = new(
@@ -22,10 +22,10 @@ public sealed class GetProductByIdHandlerTest
 
     public GetProductByIdHandlerTest()
     {
-        _productsDbContext = Substitute.For<IProductsDbContext>();
+        _dbContext = Substitute.For<IApplicationDbContext>();
         MockDatabase();
 
-        _handler = new GetProductByIdHandler(_productsDbContext);
+        _handler = new GetProductByIdHandler(_dbContext);
     }
 
     [Fact]
@@ -53,7 +53,7 @@ public sealed class GetProductByIdHandlerTest
             new(Guid.NewGuid(), "Test2", 4.5m, _category)
         };
         var mockedProductDbSet = products.BuildMockDbSet();
-        _productsDbContext.Products.Returns(mockedProductDbSet);
+        _dbContext.Products.Returns(mockedProductDbSet);
 
         // Act
         var result = await _handler.HandleAsync(
@@ -72,6 +72,6 @@ public sealed class GetProductByIdHandlerTest
             new(Guid.NewGuid(), "Test2", 4.5m, _category)
         };
         var mockedProductDbSet = _products.BuildMockDbSet();
-        _productsDbContext.Products.Returns(mockedProductDbSet);
+        _dbContext.Products.Returns(mockedProductDbSet);
     }
 }
