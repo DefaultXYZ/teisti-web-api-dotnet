@@ -6,7 +6,7 @@ using Teisti.API.Features.Products.CreateProduct;
 using Teisti.API.Models;
 using Teisti.API.Providers;
 
-namespace Teisti.API.Test.Unit.Products;
+namespace Teisti.API.UnitTest.Features.Products;
 
 public sealed class CreateProductHandlerTest
 {

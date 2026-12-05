@@ -5,7 +5,7 @@ using Teisti.API.Features.Products;
 using Teisti.API.Features.Products.GetAllProducts;
 using Teisti.API.Models;
 
-namespace Teisti.API.Test.Unit.Products;
+namespace Teisti.API.UnitTest.Features.Products;
 
 public sealed class GetAllProductsHandlerTest
 {
