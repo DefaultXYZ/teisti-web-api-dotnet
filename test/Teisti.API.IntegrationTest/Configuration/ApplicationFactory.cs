@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Teisti.API.Database;
 
-namespace Teisti.API.Test.Configuration;
+namespace Teisti.API.IntegrationTest.Configuration;
 
 public sealed class ApplicationFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
@@ -15,9 +15,19 @@ public sealed class ApplicationFactory : WebApplicationFactory<Program>, IAsyncL
     {
         await using var scope = Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-        await dbContext.Database.EnsureDeletedAsync();
         await dbContext.Database.MigrateAsync();
-        await dbContext.ApplyChangesAsync();
+    }
+
+    public override async ValueTask DisposeAsync()
+    {
+        await using var scope = Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        await dbContext.Database.ExecuteSqlAsync(
+            $"""
+             TRUNCATE TABLE categories,
+                            products;
+             """);
+        await base.DisposeAsync();
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
