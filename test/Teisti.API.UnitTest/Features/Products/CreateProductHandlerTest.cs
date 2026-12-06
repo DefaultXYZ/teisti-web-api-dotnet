@@ -1,10 +1,8 @@
-using Microsoft.EntityFrameworkCore.ChangeTracking;
-using MockQueryable.NSubstitute;
 using NSubstitute;
-using Teisti.API.Database;
 using Teisti.API.Features.Products.CreateProduct;
 using Teisti.API.Models;
 using Teisti.API.Providers;
+using Teisti.API.Repositories;
 
 namespace Teisti.API.UnitTest.Features.Products;
 
@@ -12,22 +10,20 @@ public sealed class CreateProductHandlerTest
 {
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
-    private readonly IApplicationDbContext _dbContext;
+    private readonly IProductsRepository _repository;
     private readonly IIdProvider _idProvider;
 
     private readonly CreateProductHandler _sut;
 
-    private readonly Category _category = new(
-        Guid.Parse("01234567-0123-0123-0123-012345678901"),
-        "Test Category");
+    private readonly Category _category = TestObjects.Category;
 
     public CreateProductHandlerTest()
     {
-        _dbContext = Substitute.For<IApplicationDbContext>();
         _idProvider = Substitute.For<IIdProvider>();
-        MockDatabase();
+        _repository = Substitute.For<IProductsRepository>();
+        MockRepository();
 
-        _sut = new CreateProductHandler(_dbContext, _idProvider);
+        _sut = new CreateProductHandler(_idProvider, _repository);
     }
 
     [Fact]
@@ -44,31 +40,12 @@ public sealed class CreateProductHandlerTest
             CancellationToken);
 
         // Assert
-        await _dbContext.Products.Received()
-            .AddAsync(
-                Arg.Is<Product>(product => product.Id == expectedId &&
-                                           product.Name == expected.Name &&
-                                           product.Price == expected.Price &&
-                                           product.CategoryId == _category.Id),
-                Arg.Any<CancellationToken>());
-    }
-
-    [Fact]
-    public async Task HandleAsync_IsValid_ShouldInvokeApplyChanges()
-    {
-        // Arrange
-        var expectedId = Guid.NewGuid();
-        _idProvider.NewId().Returns(expectedId);
-        var expected = new Product(expectedId, "Expected", 42, _category);
-
-        // Act
-        await _sut.HandleAsync(
-            new CreateProductCommand(expected.Name, expected.Price, _category.Id),
-            CancellationToken);
-
-        // Assert
-        await _dbContext.Received()
-            .ApplyChangesAsync(CancellationToken);
+        await _repository.SaveAsync(
+            Arg.Is<Product>(product => product.Id == expectedId &&
+                                       product.Name == expected.Name &&
+                                       product.Price == expected.Price &&
+                                       product.CategoryId == _category.Id),
+            Arg.Is(CancellationToken));
     }
 
     [Fact]
@@ -91,24 +68,16 @@ public sealed class CreateProductHandlerTest
         Assert.Equal(expected.CategoryId, result.Category.Id);
     }
 
-    private void MockDatabase()
+    private void MockRepository()
     {
-        var products = new List<Product>
-        {
-            new(Guid.NewGuid(), "Test1", 1.2m, _category),
-            new(Guid.NewGuid(), "Test2", 4.5m, _category)
-        };
-        var mockedProductDbSet = products.BuildMockDbSet();
-#pragma warning disable CA2012
-        mockedProductDbSet
-            .AddAsync(Arg.Any<Product>(), Arg.Any<CancellationToken>())
+        _repository.SaveAsync(
+                Arg.Any<Product>(),
+                Arg.Any<CancellationToken>())
             .Returns(info =>
             {
-                var product = info.Arg<Product>();
-                products.Add(new Product(product.Id, product.Name, product.Price, _category));
-                return default(ValueTask<EntityEntry<Product>>);
+                var arg = info.Arg<Product>();
+                var product = new Product(arg.Id, arg.Name, arg.Price, _category);
+                return product;
             });
-#pragma warning restore CA2012
-        _dbContext.Products.Returns(mockedProductDbSet);
     }
 }

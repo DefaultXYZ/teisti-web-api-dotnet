@@ -1,9 +1,8 @@
-using MockQueryable.NSubstitute;
 using NSubstitute;
-using Teisti.API.Database;
 using Teisti.API.Features.Products;
 using Teisti.API.Features.Products.GetProductById;
 using Teisti.API.Models;
+using Teisti.API.Repositories;
 
 namespace Teisti.API.UnitTest.Features.Products;
 
@@ -11,21 +10,19 @@ public sealed class GetProductByIdHandlerTest
 {
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
-    private readonly IApplicationDbContext _dbContext;
-    private readonly GetProductByIdHandler _handler;
+    private readonly IProductsRepository _repository;
+    private readonly GetProductByIdHandler _sut;
 
-    private readonly Category _category = new(
-        Guid.Parse("01234567-0123-0123-0123-012345678901"),
-        "Test Category");
+    private readonly Category _category = TestObjects.Category;
 
     private List<Product> _products = [];
 
     public GetProductByIdHandlerTest()
     {
-        _dbContext = Substitute.For<IApplicationDbContext>();
-        MockDatabase();
+        _repository = Substitute.For<IProductsRepository>();
+        MockRepository();
 
-        _handler = new GetProductByIdHandler(_dbContext);
+        _sut = new GetProductByIdHandler(_repository);
     }
 
     [Fact]
@@ -35,7 +32,7 @@ public sealed class GetProductByIdHandlerTest
         var expected = ProductResponse.FromProduct(_products[0]);
 
         // Act
-        var actual = await _handler.HandleAsync(
+        var actual = await _sut.HandleAsync(
             new GetProductByIdQuery(expected.Id),
             CancellationToken);
 
@@ -46,17 +43,8 @@ public sealed class GetProductByIdHandlerTest
     [Fact]
     public async Task HandleAsync_NoProduct_ShouldReturnNull()
     {
-        // Arrange
-        var products = new List<Product>
-        {
-            new(Guid.NewGuid(), "Test1", 1.2m, _category),
-            new(Guid.NewGuid(), "Test2", 4.5m, _category)
-        };
-        var mockedProductDbSet = products.BuildMockDbSet();
-        _dbContext.Products.Returns(mockedProductDbSet);
-
         // Act
-        var result = await _handler.HandleAsync(
+        var result = await _sut.HandleAsync(
             new GetProductByIdQuery(Guid.NewGuid()),
             CancellationToken);
 
@@ -64,14 +52,19 @@ public sealed class GetProductByIdHandlerTest
         Assert.Null(result);
     }
 
-    private void MockDatabase()
+    private void MockRepository()
     {
         _products = new List<Product>
         {
             new(Guid.NewGuid(), "Test1", 1.2m, _category),
             new(Guid.NewGuid(), "Test2", 4.5m, _category)
         };
-        var mockedProductDbSet = _products.BuildMockDbSet();
-        _dbContext.Products.Returns(mockedProductDbSet);
+        _repository.GetByIdAsync(
+            Arg.Any<Guid>(),
+            Arg.Any<CancellationToken>())
+            .Returns(info =>
+            {
+                return _products.FirstOrDefault(p => p.Id == info.Arg<Guid>());
+            });
     }
 }

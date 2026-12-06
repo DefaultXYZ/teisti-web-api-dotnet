@@ -11,6 +11,7 @@ builder.Services.AddOpenApi()
     .AddValidation()
     .AddProviders()
     .AddInfrastructure(builder.Configuration)
+    .AddRepositories()
     .AddFeatures()
     .AddEndpoints();
 
