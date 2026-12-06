@@ -1,0 +1,24 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Teisti.API.Models;
+
+namespace Teisti.API.Database.Configurations;
+
+public class ProductEntityConfiguration : IEntityTypeConfiguration<Product>
+{
+    public void Configure(EntityTypeBuilder<Product> builder)
+    {
+        builder.HasKey(product => product.Id);
+        builder.Property(product => product.Name)
+            .IsRequired();
+        builder.Property(product => product.Price)
+            .IsRequired()
+            .HasPrecision(18, 2);
+        builder.Property(product => product.CategoryId)
+            .IsRequired();
+        builder.HasOne(p => p.Category)
+            .WithMany()
+            .HasForeignKey(p => p.CategoryId)
+            .IsRequired();
+    }
+}

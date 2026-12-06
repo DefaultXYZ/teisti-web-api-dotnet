@@ -1,7 +1,6 @@
 using Teisti.API.Configuration;
-using Teisti.API.Endpoints;
-using Teisti.Application.Configuration;
-using Teisti.Infrastructure.Configuration;
+using Teisti.API.Features.Categories;
+using Teisti.API.Features.Products;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,8 +9,9 @@ builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true);
 
 builder.Services.AddOpenApi()
     .AddValidation()
+    .AddProviders()
     .AddInfrastructure(builder.Configuration)
-    .AddApplication()
+    .AddFeatures()
     .AddEndpoints();
 
 var app = builder.Build();
@@ -25,5 +25,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.MapProductsEndpoint();
+app.MapCategories()
+    .MapProducts();
+
 app.Run();

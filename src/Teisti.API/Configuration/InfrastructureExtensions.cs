@@ -1,0 +1,32 @@
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
+using Teisti.API.Database;
+
+namespace Teisti.API.Configuration;
+
+public static class InfrastructureExtensions
+{
+    public static IServiceCollection AddInfrastructure(
+        this IServiceCollection services,
+        IConfigurationManager configurationManager)
+    {
+        var connectionString = configurationManager.GetConnectionString("AppDatabase") ??
+                               throw new InvalidOperationException("Missing connection string from settings file");
+        var connectionStringBuilder = new NpgsqlConnectionStringBuilder(connectionString)
+        {
+            Username = configurationManager["Db:User"],
+            Password = configurationManager["Db:Password"]
+        };
+        services.AddDbContext<IApplicationDbContext, ApplicationDbContext>(builder =>
+            builder.UseNpgsql(connectionStringBuilder.ConnectionString)
+                .UseSnakeCaseNamingConvention());
+        return services;
+    }
+
+    public static async Task InitializeInfrastructureAsync(this IServiceProvider services)
+    {
+        await using var scope = services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        await dbContext.Database.MigrateAsync();
+    }
+}

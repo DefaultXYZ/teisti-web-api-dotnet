@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
+        <PackageReference Include="MockQueryable.NSubstitute" Version="11.0.0" />
+        <PackageReference Include="NSubstitute" Version="6.2.0" />
+        <PackageReference Include="xunit.v3" Version="4.0.4" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Using Include="Xunit" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\Teisti.API\Teisti.API.csproj" />
+    </ItemGroup>
+
+    <Target Name="DisableHotReloadBrowserTools" BeforeTargets="ResolveWebAssemblyProjectReferences">
+        <PropertyGroup>
+            <HotReloadBrowserToolsAssetPrefix />
+        </PropertyGroup>
+    </Target>
+
+</Project>

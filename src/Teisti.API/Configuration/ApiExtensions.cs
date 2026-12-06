@@ -1,10 +1,30 @@
+using Teisti.API.Features.Categories;
+using Teisti.API.Features.Products;
+using Teisti.API.Providers;
+
 namespace Teisti.API.Configuration;
 
 public static class ApiExtensions
 {
-    public static IServiceCollection AddEndpoints(this IServiceCollection services)
+    extension(IServiceCollection services)
     {
-        return services;
+        public IServiceCollection AddEndpoints()
+        {
+            return services;
+        }
+
+        public IServiceCollection AddFeatures()
+        {
+            return services
+                .AddCategories()
+                .AddProducts();
+        }
+
+        public IServiceCollection AddProviders()
+        {
+            return services
+                .AddSingleton<IIdProvider, IdProvider>();
+        }
     }
 
     public static void SetupSwagger(this WebApplication app)
