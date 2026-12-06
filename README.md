@@ -15,7 +15,7 @@ Presents list of categorized food products to order.
 
 ## Environment
 
-- Dotnet 10.0.401
+- Dotnet 11.0.100
 - PostgreSQL 18.7
 
 ## Development/Learning steps
@@ -39,3 +39,5 @@ Presents list of categorized food products to order.
 9. Docker Compose.
 10. Replace In-Memory Database with PostgreSQL on Testcontainers for API tests.
 11. Replace Docker and Testcontainers with local dev environment for simplicity.
+12. Add EF Core migrations.
+13. Migrate from Clean Architecture to Vertical slice Architecture for simplicity.
