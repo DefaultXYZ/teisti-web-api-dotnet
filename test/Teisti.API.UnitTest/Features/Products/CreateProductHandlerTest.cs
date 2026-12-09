@@ -10,7 +10,7 @@ public sealed class CreateProductHandlerTest
 {
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
-    private readonly IProductsRepository _repository;
+    private readonly IProductRepository _repository;
     private readonly IIdProvider _idProvider;
 
     private readonly CreateProductHandler _sut;
@@ -20,7 +20,7 @@ public sealed class CreateProductHandlerTest
     public CreateProductHandlerTest()
     {
         _idProvider = Substitute.For<IIdProvider>();
-        _repository = Substitute.For<IProductsRepository>();
+        _repository = Substitute.For<IProductRepository>();
         MockRepository();
 
         _sut = new CreateProductHandler(_idProvider, _repository);

@@ -4,7 +4,7 @@ using Teisti.API.Models;
 
 namespace Teisti.API.Repositories;
 
-public interface IProductsRepository
+public interface IProductRepository
 {
     Task<Product> SaveAsync(
         Product product,
@@ -17,8 +17,8 @@ public interface IProductsRepository
         CancellationToken cancellationToken = default);
 }
 
-internal class ProductsRepository(
-    IApplicationDbContext dbContext) : IProductsRepository
+internal class ProductRepository(
+    IApplicationDbContext dbContext) : IProductRepository
 {
     public async Task<Product> SaveAsync(
         Product product,

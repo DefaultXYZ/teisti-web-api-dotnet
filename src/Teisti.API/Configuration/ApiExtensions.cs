@@ -30,7 +30,7 @@ public static class ApiExtensions
         public IServiceCollection AddRepositories()
         {
             return services
-                .AddScoped<IProductsRepository, ProductsRepository>()
+                .AddScoped<IProductRepository, ProductRepository>()
                 .AddScoped<ICategoryRepository, CategoryRepository>();
         }
     }

@@ -10,14 +10,14 @@ public sealed class GetAllProductsHandlerTest
 {
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
-    private readonly IProductsRepository _repository;
+    private readonly IProductRepository _repository;
     private readonly GetAllProductsHandler _sut;
 
     private readonly Category _category = TestObjects.Category;
 
     public GetAllProductsHandlerTest()
     {
-        _repository = Substitute.For<IProductsRepository>();
+        _repository = Substitute.For<IProductRepository>();
 
         _sut = new GetAllProductsHandler(_repository);
     }
