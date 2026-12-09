@@ -26,5 +26,6 @@
 
     <ItemGroup>
         <InternalsVisibleTo Include="Teisti.API.IntegrationTest" />
+        <InternalsVisibleTo Include="Teisti.API.UnitTest" />
     </ItemGroup>
 </Project>

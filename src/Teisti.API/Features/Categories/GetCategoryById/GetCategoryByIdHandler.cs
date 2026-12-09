@@ -9,7 +9,7 @@ public class GetCategoryByIdHandler(
         GetCategoryByIdQuery query,
         CancellationToken cancellationToken)
     {
-        var category = await categoryRepository.GetById(query.Id, cancellationToken);
+        var category = await categoryRepository.GetByIdAsync(query.Id, cancellationToken);
         return category != null ? CategoryResponse.FromCategory(category) : null;
     }
 }

@@ -8,7 +8,7 @@ public interface ICategoryRepository
 {
     Task<List<Category>> GetAllAsync(CancellationToken cancellationToken = default);
 
-    Task<Category?> GetById(
+    Task<Category?> GetByIdAsync(
         Guid id,
         CancellationToken cancellationToken = default);
 }
@@ -24,7 +24,7 @@ internal class CategoryRepository(
             .ToListAsync(cancellationToken);
     }
 
-    public async Task<Category?> GetById(Guid id, CancellationToken cancellationToken = default)
+    public async Task<Category?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         return await dbContext.Categories
             .AsNoTracking()

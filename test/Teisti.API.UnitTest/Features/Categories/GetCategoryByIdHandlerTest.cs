@@ -26,7 +26,7 @@ public sealed class GetCategoryByIdHandlerTest
     {
         // Arrange
         var category = new Category(TestObjects.Guid01, "Test");
-        _repository.GetById(Arg.Is(TestObjects.Guid01), Arg.Any<CancellationToken>()).Returns(category);
+        _repository.GetByIdAsync(Arg.Is(TestObjects.Guid01), Arg.Any<CancellationToken>()).Returns(category);
         var expected = CategoryResponse.FromCategory.Invoke(category);
 
         // Act
@@ -40,7 +40,7 @@ public sealed class GetCategoryByIdHandlerTest
     public async Task HandleAsync_HasNoCategoryById_ShouldReturnNull()
     {
         // Arrange
-        _repository.GetById(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(null as Category);
+        _repository.GetByIdAsync(Arg.Any<Guid>(), Arg.Any<CancellationToken>()).Returns(null as Category);
 
         // Act
         var actual = await _sut.HandleAsync(new GetCategoryByIdQuery(TestObjects.Guid02), CancellationToken);
