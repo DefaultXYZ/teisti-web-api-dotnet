@@ -1,16 +1,12 @@
-using Microsoft.EntityFrameworkCore;
-using Teisti.API.Database;
+using Teisti.API.Repositories;
 
 namespace Teisti.API.Features.Categories.GetAllCategories;
 
-public class GetAllCategoriesHandler(IApplicationDbContext dbContext)
+public class GetAllCategoriesHandler(ICategoryRepository categoryRepository)
 {
     public async Task<List<CategoryResponse>> HandleAsync(CancellationToken cancellationToken)
     {
-        var categories = await dbContext.Categories
-            .AsNoTracking()
-            .OrderBy(c => c.Name)
-            .ToListAsync(cancellationToken);
+        var categories = await categoryRepository.GetAllAsync(cancellationToken);
         return categories
             .Select(CategoryResponse.FromCategory)
             .ToList();

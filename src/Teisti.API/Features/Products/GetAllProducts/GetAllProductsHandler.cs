@@ -1,17 +1,13 @@
-using Microsoft.EntityFrameworkCore;
-using Teisti.API.Database;
+using Teisti.API.Repositories;
 
 namespace Teisti.API.Features.Products.GetAllProducts;
 
-public class GetAllProductsHandler(IApplicationDbContext dbContext)
+public class GetAllProductsHandler(
+    IProductRepository productRepository)
 {
     public async Task<List<ProductResponse>> HandleAsync(CancellationToken cancellationToken)
     {
-        var products = await dbContext.Products
-            .AsNoTracking()
-            .Include(p => p.Category)
-            .OrderBy(p => p.Name)
-            .ToListAsync(cancellationToken);
+        var products = await productRepository.GetAllAsync(cancellationToken);
         return products
             .Select(ProductResponse.FromProduct)
             .ToList();

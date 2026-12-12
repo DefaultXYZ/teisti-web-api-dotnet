@@ -1,6 +1,7 @@
 using Teisti.API.Features.Categories;
 using Teisti.API.Features.Products;
 using Teisti.API.Providers;
+using Teisti.API.Repositories;
 
 namespace Teisti.API.Configuration;
 
@@ -24,6 +25,13 @@ public static class ApiExtensions
         {
             return services
                 .AddSingleton<IIdProvider, IdProvider>();
+        }
+
+        public IServiceCollection AddRepositories()
+        {
+            return services
+                .AddScoped<IProductRepository, ProductRepository>()
+                .AddScoped<ICategoryRepository, CategoryRepository>();
         }
     }
 

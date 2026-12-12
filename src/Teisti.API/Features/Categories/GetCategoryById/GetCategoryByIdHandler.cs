@@ -1,19 +1,15 @@
-using Microsoft.EntityFrameworkCore;
-using Teisti.API.Database;
+using Teisti.API.Repositories;
 
 namespace Teisti.API.Features.Categories.GetCategoryById;
 
 public class GetCategoryByIdHandler(
-    IApplicationDbContext dbContext)
+    ICategoryRepository categoryRepository)
 {
     public async Task<CategoryResponse?> HandleAsync(
         GetCategoryByIdQuery query,
         CancellationToken cancellationToken)
     {
-        var category = await dbContext.Categories
-            .AsNoTracking()
-            .Where(c => c.Id == query.Id)
-            .FirstOrDefaultAsync(cancellationToken);
+        var category = await categoryRepository.GetByIdAsync(query.Id, cancellationToken);
         return category != null ? CategoryResponse.FromCategory(category) : null;
     }
 }
